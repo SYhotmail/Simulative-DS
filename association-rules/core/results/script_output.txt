@@ -1,0 +1,131 @@
+supp(burger, fries)    = 0.500
+supp(burger, salad)    = 0.000
+supp(cola)             = 0.500
+conf(cola -> fries)    = 1.000
+conf(fries -> cola)    = 0.667
+2**100 = 1.27e+30 itemsets for a 100-item menu
+  level 1: ['burger'] supp=0.50 -> keep
+  level 1: ['cola'] supp=0.50 -> keep
+  level 1: ['fries'] supp=0.75 -> keep
+  level 1: ['salad'] supp=0.25 -> PRUNE
+  level 2: ['burger', 'cola'] supp=0.25 -> PRUNE
+  level 2: ['burger', 'fries'] supp=0.50 -> keep
+  level 2: ['cola', 'fries'] supp=0.50 -> keep
+
+Frequent itemsets:
+  ['burger']: 0.50
+  ['cola']: 0.50
+  ['fries']: 0.75
+  ['burger', 'fries']: 0.50
+  ['cola', 'fries']: 0.50
+  antecedent consequent  support  confidence   kept
+0   [burger]    [fries]      0.5    1.000000   True
+1    [fries]   [burger]      0.5    0.666667  False
+2     [cola]    [fries]      0.5    1.000000   True
+3    [fries]     [cola]      0.5    0.666667  False
+Final rules: burger -> fries (100%), cola -> fries (100%)
+Item counts: {'fries': 3, 'burger': 2, 'cola': 2, 'salad': 1}
+FP-tree (min_count=1, so salad stays as a separate branch):
+fries:3
+    burger:2
+        cola:1
+    cola:1
+salad:1
+
+Frequent itemsets (count >= 2):
+  ['burger']: 2
+  ['cola']: 2
+  ['fries']: 3
+  ['burger', 'fries']: 2
+  ['cola', 'fries']: 2
+
+FP-Growth from scratch == Apriori from scratch ✔
+data/transactions.csv not found -> generated SYNTHETIC data, saved to data/synthetic_transactions.csv. Put the real file at data/transactions.csv and rerun to use it.
+(6157, 2) | transactions: 3000 | items: 18
+   transaction_id  item_name
+0               1      water
+1               2      bread
+2               3    chicken
+3               4     butter
+4               5    bananas
+5               5     cheese
+6               5       eggs
+7               5  ice cream
+8               5      steak
+9               5       wine
+[['water'], ['bread'], ['chicken'], ['butter'], ['bananas', 'cheese', 'eggs', 'ice cream', 'steak', 'wine'], ['apples', 'bananas', 'oranges'], ['coffee', 'cookies'], ['bananas', 'bread', 'ice cream', 'pasta'], ['cheese'], ['apples', 'bananas']]
+   apples  bananas  bread  butter  cheese  chicken  coffee  cookies   eggs  ice cream   milk  oranges  pasta  steak    tea  water   wine  \
+0   False    False  False   False   False    False   False    False  False      False  False    False  False  False  False   True  False   
+1   False    False   True   False   False    False   False    False  False      False  False    False  False  False  False  False  False   
+2   False    False  False   False   False     True   False    False  False      False  False    False  False  False  False  False  False   
+3   False    False  False    True   False    False   False    False  False      False  False    False  False  False  False  False  False   
+4   False     True  False   False    True    False   False    False   True       True  False    False  False   True  False  False   True   
+
+   yogurt  
+0   False  
+1   False  
+2   False  
+3   False  
+4   False  
+           antecedents      consequents   support  confidence       lift
+0             (apples)        (bananas)  0.087333    0.793939   3.625294
+1            (cookies)         (coffee)  0.078000    0.678261   6.521739
+2             (coffee)        (cookies)  0.078000    0.750000   6.521739
+3               (milk)          (bread)  0.070667    0.709030   2.886147
+4              (steak)         (cheese)  0.056667    0.850000   8.306189
+5          (ice cream)        (bananas)  0.051000    0.859551   3.924888
+6    (apples, oranges)        (bananas)  0.041333    0.961240   4.389225
+7   (oranges, bananas)         (apples)  0.041333    0.805195   7.319953
+8               (wine)         (cheese)  0.039333    0.781457   7.636387
+9               (wine)          (steak)  0.039000    0.774834  11.622517
+10      (cheese, wine)          (steak)  0.039000    0.991525  14.872881
+11     (cheese, steak)           (wine)  0.039000    0.688235  13.673549
+12       (wine, steak)         (cheese)  0.039000    1.000000   9.771987
+13              (wine)  (cheese, steak)  0.039000    0.774834  13.673549
+14  (cookies, bananas)         (coffee)  0.021333    0.800000   7.692308
+15   (coffee, bananas)        (cookies)  0.021333    0.719101   6.253053
+FP-Growth: 621 frequent itemsets, 574 rules (Apriori with min_support=0.02: 45 itemsets, 16 rules)
+                     antecedents consequents   support  confidence       lift
+0                  (wine, steak)    (cheese)  0.039000         1.0   9.771987
+1        (cheese, wine, bananas)     (steak)  0.009333         1.0  15.000000
+2         (wine, steak, bananas)    (cheese)  0.009333         1.0   9.771987
+3       (apples, bread, oranges)   (bananas)  0.009000         1.0   4.566210
+4          (cheese, bread, wine)     (steak)  0.008667         1.0  15.000000
+5           (bread, wine, steak)    (cheese)  0.008667         1.0   9.771987
+6            (apples, ice cream)   (bananas)  0.008333         1.0   4.566210
+7         (apples, oranges, tea)   (bananas)  0.007333         1.0   4.566210
+8       (apples, water, oranges)   (bananas)  0.006667         1.0   4.566210
+9        (cheese, wine, cookies)     (steak)  0.005333         1.0  15.000000
+10        (cookies, wine, steak)    (cheese)  0.005333         1.0   9.771987
+11              (tea, ice cream)   (bananas)  0.005000         1.0   4.566210
+12       (cheese, wine, oranges)     (steak)  0.004667         1.0  15.000000
+13        (wine, oranges, steak)    (cheese)  0.004667         1.0   9.771987
+14    (apples, oranges, cookies)   (bananas)  0.004667         1.0   4.566210
+15     (apples, oranges, cheese)   (bananas)  0.004667         1.0   4.566210
+16  (apples, oranges, ice cream)   (bananas)  0.004333         1.0   4.566210
+17           (butter, ice cream)   (bananas)  0.004333         1.0   4.566210
+18        (cheese, wine, coffee)     (steak)  0.004333         1.0  15.000000
+19         (wine, steak, coffee)    (cheese)  0.004333         1.0   9.771987
+Apriori == FP-Growth on the same threshold ✔ 621 itemsets
+From-scratch FP-Growth == mlxtend ✔ 45 itemsets
+['coffee'] -> ['cookies']: supp=0.078 conf=0.75
+['ice cream'] -> ['bananas']: supp=0.051 conf=0.86
+['milk'] -> ['bread']: supp=0.071 conf=0.71
+['apples'] -> ['bananas']: supp=0.087 conf=0.79
+['steak'] -> ['cheese']: supp=0.057 conf=0.85
+['bananas', 'oranges'] -> ['apples']: supp=0.041 conf=0.81
+['wine'] -> ['steak']: supp=0.039 conf=0.77
+['steak', 'wine'] -> ['cheese']: supp=0.039 conf=1.00
+['coffee'] -> ['cookies']
+['wine'] -> ['cheese', 'steak']
+['oranges', 'bananas'] -> ['apples']
+['milk', 'coffee'] -> ['cookies', 'bread']
+['tea'] -> []
+
+--- stderr ---
+/Users/siarheiy/Developer/study/Simulative-DS/association-rules/core/association-rules.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/siarheiy/Developer/study/Simulative-DS/association-rules/core/association-rules.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/siarheiy/Developer/study/Simulative-DS/association-rules/core/association-rules.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
