@@ -1,7 +1,7 @@
 # Association Rules — conspect
 
 Source: «Ассоциативные правила» (Association Rules), Симулейтив (Simulative), YouTube, 57:06 — https://www.youtube.com/watch?v=ii8U9BMXLLM
-Companion code: [association-rules.ipynb](association-rules.ipynb) · [association-rules.py](association-rules.py)
+Companion code: [association-rules.ipynb](association-rules.ipynb)[](association-rules.py)
 
 *Transcript was auto-generated (Russian) and noisy; terms were reconstructed from context.*
 
